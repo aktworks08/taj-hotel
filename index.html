@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Taj Hotel</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<style>
+body { margin:0; font-family:Segoe UI; }
+
+header {
+    background:#000;
+    color:#fff;
+    padding:15px;
+    text-align:center;
+}
+
+nav a {
+    color:white;
+    margin:10px;
+    text-decoration:none;
+    cursor:pointer;
+}
+
+section { display:none; padding:20px; }
+.active { display:block; }
+
+.hero {
+    height:80vh;
+    background:url('https://images.unsplash.com/photo-1566073771259-6a8506099945') center/cover;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    color:white;
+    text-align:center;
+}
+
+button {
+    padding:10px 20px;
+    background:gold;
+    border:none;
+    cursor:pointer;
+}
+
+.rooms {
+    display:flex;
+    gap:20px;
+    flex-wrap:wrap;
+    justify-content:center;
+}
+
+.card {
+    width:300px;
+    box-shadow:0 5px 15px rgba(0,0,0,0.2);
+}
+
+.card img {
+    width:100%;
+    height:200px;
+    object-fit:cover;
+}
+
+.card h3, .card p {
+    padding:10px;
+}
+
+form {
+    max-width:400px;
+    margin:30px auto;
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+}
+
+input, select {
+    padding:10px;
+}
+
+footer {
+    background:#222;
+    color:white;
+    text-align:center;
+    padding:15px;
+}
+</style>
+
+<script>
+function showPage(id){
+    let pages = document.querySelectorAll("section");
+    pages.forEach(p => p.classList.remove("active"));
+    document.getElementById(id).classList.add("active");
+}
+</script>
+
+</head>
+
+<body>
+
+<header>
+<h2>Taj Hotel</h2>
+<nav>
+<a onclick="showPage('home')">Home</a>
+<a onclick="showPage('rooms')">Rooms</a>
+<a onclick="showPage('booking')">Booking</a>
+<a onclick="showPage('contact')">Contact</a>
+</nav>
+</header>
+
+<!-- HOME -->
+<section id="home" class="active">
+<div class="hero">
+<h1>Luxury Stay Experience</h1>
+<p>Comfort • Elegance • Premium Service</p>
+<button onclick="showPage('booking')">Book Now</button>
+</div>
+</section>
+
+<!-- ROOMS -->
+<section id="rooms">
+<h2 style="text-align:center;">Our Rooms</h2>
+
+<div class="rooms">
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1505693416388-ac5ce068fe85">
+<h3>Deluxe Room</h3>
+<p>₹5000 / night</p>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1560448204-e02f11c3d0e2">
+<h3>Luxury Suite</h3>
+<p>₹9000 / night</p>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b">
+<h3>Premium Room</h3>
+<p>₹7000 / night</p>
+</div>
+
+</div>
+</section>
+
+<!-- BOOKING -->
+<section id="booking">
+<h2 style="text-align:center;">Book Your Room</h2>
+
+<form onsubmit="alert('Booking Confirmed!'); return false;">
+<input type="text" placeholder="Your Name" required>
+<input type="date" required>
+<input type="date" required>
+
+<select>
+<option>Deluxe Room</option>
+<option>Luxury Suite</option>
+<option>Premium Room</option>
+</select>
+
+<button type="submit">Confirm Booking</button>
+</form>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+<div style="text-align:center;padding:50px;">
+<h2>Contact Us</h2>
+<p>Phone: +971 123456789</p>
+<p>Email: info@tajhotel.com</p>
+<p>Location: Dubai</p>
+</div>
+</section>
+
+<footer>
+<p>© Taj Hotel | Demo Website</p>
+</footer>
+
+</body>
+</html>
